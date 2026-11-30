@@ -1,0 +1,31 @@
+from rest_framework.authtoken.models import Token
+from ..models import BusinessUserProfile, FileUpload, Offer, OfferDetail, Review, User
+
+
+def create_test_user(username, user_type: User.UserType):
+    return User.objects.create_user(username=username, password='asdasd', type=user_type)
+
+
+def login_test_user(self, test_user):
+    self.client.logout()
+    self.token, created = Token.objects.get_or_create(user=test_user)
+    self.client.credentials(HTTP_AUTHORIZATION='Token ' + self.token.key)
+
+
+def logout_test_user(self):
+    self.client.logout()
+
+
+def create_test_business_profile(business_user, file=None, location='Hannover', description='', tel='0511 1234 5678', working_hours='9:00 - 17:00'):
+    return BusinessUserProfile.objects.create(
+        user=business_user, file=file, location=location, tel=tel, description=description, working_hours=working_hours)
+
+
+def create_test_review(business_user, reviewer, rating, description):
+    return Review.objects.create(
+        business_user=business_user, reviewer=reviewer, rating=rating, description=description)
+
+
+def create_test_offer(business_user, title, image=None, description=''):
+    return Offer.objects.create(
+        user=business_user, title=title, image=image, description=description)
