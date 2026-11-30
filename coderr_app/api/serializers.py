@@ -1,4 +1,4 @@
-from django.db.models import Min
+from django.db.models import Avg, Min
 from rest_framework import serializers
 from coderr_app.models import BusinessUserProfile, CustomerProfile, Offer, OfferDetail, Order, Review, User
 
@@ -234,13 +234,16 @@ class BaseInfoSerializer(serializers.Serializer):
     offer_count = serializers.SerializerMethodField()
 
     def get_review_count(self, obj):
-        pass
+        return Review.objects.all().count()
 
     def get_average_rating(self, obj):
-        pass
+        rating_avg = Review.objects.aggregate(Avg('rating'))['rating__avg']
+        if rating_avg is None:
+            return 0.0
+        return round(rating_avg, 1)
 
     def get_business_profile_count(self, obj):
-        pass
+        return BusinessUserProfile.objects.all().count()
 
     def get_offer_count(self, obj):
-        pass
+        return Offer.objects.all().count()

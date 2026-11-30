@@ -177,7 +177,9 @@ class ProfileDetailView(generics.RetrieveUpdateAPIView):
         return [permission() for permission in permission_classes]
 
 
-class BaseInfoView(generics.ListAPIView):
-    queryset = User.objects.all()
-    serializer_class = BaseInfoSerializer
+class BaseInfoView(APIView):
     permission_classes = [AllowAny]
+
+    def get(self, request):
+        serializer = BaseInfoSerializer(instance={})
+        return Response(serializer.data)
