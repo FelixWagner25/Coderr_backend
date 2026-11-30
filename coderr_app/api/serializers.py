@@ -131,6 +131,20 @@ class OfferCreateUpdateSerializer(serializers.ModelSerializer):
         model = Offer
         fields = ['id', 'title', 'image', 'description', 'details']
 
+    def validate(self, data):
+        if self.instance is None:
+            details = data.get('offerdetails', [])
+            if len(details) != 3:
+                raise serializers.ValidationError(
+                    {'details': 'Exactly 3 offer details are required'})
+            required_offer_types = {OfferDetail.OfferType.BASIC,
+                                    OfferDetail.OfferType.STANDARD, OfferDetail.OfferType.PREMIUM}
+            offer_types = {detail['offer_type'] for detail in details}
+            if offer_types != required_offer_types:
+                raise serializers.ValidationError(
+                    {'details': 'One basic, one standard, one premium offer detail required.'})
+        return data
+
     def update(self, instance, validated_data):
         details = validated_data.pop('offerdetails', [])
         instance = super().update(instance, validated_data)
@@ -138,6 +152,15 @@ class OfferCreateUpdateSerializer(serializers.ModelSerializer):
         for detail in details:
             OfferDetail.objects.update_or_create(
                 offer=instance, offer_type=detail['offer_type'], defaults=detail)
+
+        return instance
+
+    def create(self, validated_data):
+        details = validated_data.pop('offerdetails')
+        instance = super().create(validated_data)
+
+        for detail in details:
+            OfferDetail.objects.create(offer=instance, **detail)
 
         return instance
 
