@@ -1,5 +1,5 @@
 from rest_framework.authtoken.models import Token
-from ..models import BusinessUserProfile, FileUpload, Offer, OfferDetail, Review, User
+from ..models import BusinessUserProfile, FileUpload, Offer, OfferDetail, Order, Review, User
 
 
 def create_test_user(username, user_type: User.UserType):
@@ -33,3 +33,7 @@ def create_test_offer(user, title, image=None, description=''):
 
 def create_test_offer_detail(title, revisions, delivery_time_in_days, price, features, offer_type: OfferDetail.OfferType, offer):
     return OfferDetail.objects.create(title=title, revisions=revisions, delivery_time_in_days=delivery_time_in_days, price=price, features=features, offer_type=offer_type, offer=offer)
+
+
+def create_test_order(customer, business_user, title, revisions, delivery_time_in_days, price, features, offer_type: OfferDetail.OfferType, status=Order.OrderStatus.IN_PROGRESS):
+    return Order.objects.create(customer=customer, business_user=business_user, title=title, revisions=revisions, delivery_time_in_days=delivery_time_in_days, price=price, features=features, offer_type=offer_type, status=status)

@@ -3,17 +3,12 @@ from rest_framework import serializers
 from coderr_app.models import BusinessUserProfile, CustomerProfile, Offer, OfferDetail, Order, Review, User
 
 
-class OrderListResultSerializer(serializers.ModelSerializer):
-    pass
-
-
 class OrderListSerializer(serializers.ModelSerializer):
-
-    results = OrderListResultSerializer(many=True)
 
     class Meta:
         model = Order
-        fields = ['id', 'results']
+        fields = ['id', 'customer', 'business_user', 'title', 'revisions', 'delivery_time_in_days',
+                  'price', 'features', 'offer_type', 'status', 'created_at', 'updated_at']
 
 
 class OrderCreateSerializer(serializers.ModelSerializer):
