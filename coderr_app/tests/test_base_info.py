@@ -1,17 +1,16 @@
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
-from rest_framework.authtoken.models import Token
-from ..models import BusinessUserProfile, FileUpload, Offer, OfferDetail, Review, User
+from ..models import User
 from ..api.serializers import BaseInfoSerializer
-from .utilities import *
+from .utilities import create_test_business_profile, create_test_offer, create_test_review, create_test_user, login_test_user
 
 
 class BaseInfoTest(APITestCase):
     def setUp(self):
-        self.c_user_1 = create_test_user('Customer1', 'customer')
-        self.b_user_1 = create_test_user('BusinessUser1', 'business')
-        self.b_user_2 = create_test_user('BusinessUser2', 'business')
+        self.c_user_1 = create_test_user('Customer1', User.UserType.CUSTOMER)
+        self.b_user_1 = create_test_user('BUser1', User.UserType.BUSINESS)
+        self.b_user_2 = create_test_user('BUser2', User.UserType.BUSINESS)
         self.business_profile_1 = create_test_business_profile(
             self.b_user_1, description='Business 1')
         self.business_profile_2 = create_test_business_profile(

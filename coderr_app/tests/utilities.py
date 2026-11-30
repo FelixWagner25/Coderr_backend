@@ -26,6 +26,10 @@ def create_test_review(business_user, reviewer, rating, description):
         business_user=business_user, reviewer=reviewer, rating=rating, description=description)
 
 
-def create_test_offer(business_user, title, image=None, description=''):
+def create_test_offer(user, title, image=None, description=''):
     return Offer.objects.create(
-        user=business_user, title=title, image=image, description=description)
+        user=user, title=title, image=image, description=description)
+
+
+def create_test_offer_detail(title, revisions, delivery_time_in_days, price, features, offer_type: OfferDetail.OfferType, offer):
+    return OfferDetail.objects.create(title=title, revisions=revisions, delivery_time_in_days=delivery_time_in_days, price=price, features=features, offer_type=offer_type, offer=offer)
