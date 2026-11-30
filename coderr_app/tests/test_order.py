@@ -1,8 +1,7 @@
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
-from rest_framework.authtoken.models import Token
-from coderr_app.models import FileUpload, Offer, OfferDetail, Order, User
+from coderr_app.models import FileUpload, OfferDetail, Order, User
 from ..api.serializers import OrderCreateSerializer, OrderListSerializer, OrderUpdateSerializer
 from .utilities import create_test_offer, create_test_offer_detail, create_test_order, create_test_user, login_test_user, logout_test_user
 

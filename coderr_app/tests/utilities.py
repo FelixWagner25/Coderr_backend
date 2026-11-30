@@ -1,5 +1,5 @@
 from rest_framework.authtoken.models import Token
-from ..models import BusinessUserProfile, FileUpload, Offer, OfferDetail, Order, Review, User
+from ..models import BusinessUserProfile, CustomerProfile, Offer, OfferDetail, Order, Review, User
 
 
 def create_test_user(username, user_type: User.UserType):
@@ -16,9 +16,13 @@ def logout_test_user(self):
     self.client.logout()
 
 
-def create_test_business_profile(business_user, file=None, location='Hannover', description='', tel='0511 1234 5678', working_hours='9:00 - 17:00'):
+def create_test_business_profile(user, file=None, location='Hannover', description='', tel='0511 1234 5678', working_hours='9:00 - 17:00'):
     return BusinessUserProfile.objects.create(
-        user=business_user, file=file, location=location, tel=tel, description=description, working_hours=working_hours)
+        user=user, file=file, location=location, tel=tel, description=description, working_hours=working_hours)
+
+
+def create_test_customer_profile(user, file=None):
+    return CustomerProfile.objects.create(user=user, file=file)
 
 
 def create_test_review(business_user, reviewer, rating, description):
