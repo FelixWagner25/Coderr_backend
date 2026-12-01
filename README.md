@@ -1,6 +1,6 @@
 # Coderr backend
 
-Coderr is a backend for a freelancer development platform. Business users provide offers with three different scopes: basic, standard and premium. Customers place orders related to one of the offers' scope and evaluate and rate the business user's service with a review. Coderr also offers aggregated statistics across the whole platform regarding number of buiness users, offers, reviews and the average rating on its landing page.
+Coderr is a backend for a freelancer development platform. Business users provide offers with three different scopes: basic, standard and premium. Customers place orders related to one of the offers' scope and evaluate and rate the business user's service with a review. Coderr also offers aggregated statistics across the whole platform regarding number of business users, offers, reviews and the average rating on its landing page.
 
 ## Features
 
@@ -51,4 +51,4 @@ The API is available at `http://127.0.0.1:8000/api/`.
 
 ## License
 
-This project is intended for educational purposes only. You are welcome to view and explore the code but redistribution and commercial use is not permitted.
+This project is intended for educational purposes only. You are welcome to view and explore the code, but redistribution and commercial use is not permitted.
