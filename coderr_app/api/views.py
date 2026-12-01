@@ -6,7 +6,7 @@ from rest_framework import filters, generics, mixins, viewsets
 from rest_framework.views import APIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from .filters import OfferFilter
+from .filters import OfferFilter, StrictDjangoFilterBackend
 from ..models import BusinessUserProfile, CustomerProfile, Offer, Review
 from .serializers import BaseInfoSerializer, BusinessProfileSerializer, CustomerProfileSerializer, OfferCreateUpdateSerializer, OfferDetailSerializer, OfferListSerializer, OfferRetrieveSerializer, OrderCreateSerializer, OrderUpdateSerializer, OrderListSerializer, ProfileDetailSerializer, ReviewListCreateSerializer, ReviewUpdateSerializer
 from .pagination import OfferListResultPagination
@@ -121,7 +121,7 @@ class OfferViewSet(viewsets.ModelViewSet):
     )
     lookup_url_kwarg = 'id'
     pagination_class = OfferListResultPagination
-    filter_backends = [DjangoFilterBackend,
+    filter_backends = [StrictDjangoFilterBackend,
                        filters.OrderingFilter, filters.SearchFilter]
     filterset_class = OfferFilter
     search_fields = ['title', 'description']
