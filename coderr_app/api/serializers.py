@@ -69,10 +69,11 @@ class ReviewUpdateSerializer(serializers.ModelSerializer):
                             'reviewer', 'created_at', 'updated_at']
 
 
-class OfferListSerializer(serializers.ModelSerializer):
+class OfferListUserDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
-        model = Offer
+        model = User
+        fields = ['first_name', 'last_name', 'username']
 
 
 class OfferDetailLinkSerializer(serializers.ModelSerializer):
@@ -82,6 +83,25 @@ class OfferDetailLinkSerializer(serializers.ModelSerializer):
     class Meta:
         model = OfferDetail
         fields = ['id', 'url']
+
+
+class OfferListSerializer(serializers.ModelSerializer):
+    details = OfferDetailLinkSerializer(
+        many=True, read_only=True, source='offerdetails')
+    min_price = serializers.SerializerMethodField()
+    min_delivery_time = serializers.SerializerMethodField()
+    user_details = OfferListUserDetailSerializer(read_only=True, source='user')
+
+    class Meta:
+        model = Offer
+        fields = ['id', 'user', 'title', 'image', 'description', 'created_at',
+                  'updated_at', 'details', 'min_price', 'min_delivery_time', 'user_details']
+
+    def get_min_price(self, obj):
+        return obj.offerdetails.aggregate(min=Min('price'))['min']
+
+    def get_min_delivery_time(self, obj):
+        return obj.offerdetails.aggregate(min=Min('delivery_time_in_days'))['min']
 
 
 class OfferRetrieveSerializer(serializers.ModelSerializer):
