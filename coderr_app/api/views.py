@@ -1,4 +1,4 @@
-from django.db.models import Q
+from django.db.models import Avg, Min, Q
 from django.shortcuts import get_object_or_404
 from coderr_app.models import OfferDetail, Order, User
 from rest_framework import filters, generics, mixins, viewsets
@@ -113,9 +113,15 @@ class ReviewViewSet(viewsets.GenericViewSet, mixins.ListModelMixin, mixins.Creat
 
 
 class OfferViewSet(viewsets.ModelViewSet):
-    queryset = Offer.objects.all()
+    queryset = Offer.objects.annotate(
+        min_price=Min('offerdetails__price'),
+        min_delivery_time=Min('offerdetails__delivery_time_in_days')
+    )
     lookup_url_kwarg = 'id'
     pagination_class = OfferListResultPagination
+    filter_backends = [filters.OrderingFilter]
+    ordering_fields = ['updated_at', 'min_price']
+    ordering = ['-updated_at']
 
     def get_serializer_class(self):
         if self.action == 'list':

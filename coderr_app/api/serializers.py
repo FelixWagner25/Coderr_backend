@@ -1,4 +1,4 @@
-from django.db.models import Avg, Min
+from django.db.models import Avg
 from rest_framework import serializers
 from coderr_app.models import BusinessUserProfile, CustomerProfile, Offer, OfferDetail, Order, Review, User
 
@@ -85,41 +85,26 @@ class OfferDetailLinkSerializer(serializers.ModelSerializer):
         fields = ['id', 'url']
 
 
-class OfferListSerializer(serializers.ModelSerializer):
-    details = OfferDetailLinkSerializer(
-        many=True, read_only=True, source='offerdetails')
-    min_price = serializers.SerializerMethodField()
-    min_delivery_time = serializers.SerializerMethodField()
-    user_details = OfferListUserDetailSerializer(read_only=True, source='user')
-
-    class Meta:
-        model = Offer
-        fields = ['id', 'user', 'title', 'image', 'description', 'created_at',
-                  'updated_at', 'details', 'min_price', 'min_delivery_time', 'user_details']
-
-    def get_min_price(self, obj):
-        return obj.offerdetails.aggregate(min=Min('price'))['min']
-
-    def get_min_delivery_time(self, obj):
-        return obj.offerdetails.aggregate(min=Min('delivery_time_in_days'))['min']
-
-
 class OfferRetrieveSerializer(serializers.ModelSerializer):
     details = OfferDetailLinkSerializer(
-        source='offerdetails', many=True, read_only=True)
-    min_price = serializers.SerializerMethodField()
-    min_delivery_time = serializers.SerializerMethodField()
+        many=True, read_only=True, source='offerdetails')
+    min_price = serializers.DecimalField(
+        read_only=True, max_digits=10, decimal_places=2, coerce_to_string=False)
+    min_delivery_time = serializers.IntegerField()
 
     class Meta:
         model = Offer
         fields = ['id', 'user', 'title', 'image', 'description', 'created_at',
                   'updated_at', 'details', 'min_price', 'min_delivery_time']
 
-    def get_min_price(self, obj):
-        return obj.offerdetails.aggregate(min=Min('price'))['min']
 
-    def get_min_delivery_time(self, obj):
-        return obj.offerdetails.aggregate(min=Min('delivery_time_in_days'))['min']
+class OfferListSerializer(OfferRetrieveSerializer):
+    user_details = OfferListUserDetailSerializer(read_only=True, source='user')
+
+    class Meta:
+        model = Offer
+        fields = ['id', 'user', 'title', 'image', 'description', 'created_at',
+                  'updated_at', 'details', 'min_price', 'min_delivery_time', 'user_details']
 
 
 class OfferDetailSerializer(serializers.ModelSerializer):

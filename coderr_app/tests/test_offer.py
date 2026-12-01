@@ -2,7 +2,7 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
 from ..models import FileUpload, OfferDetail, User
-from ..api.serializers import OfferRetrieveSerializer, OfferCreateUpdateSerializer
+from ..api.serializers import OfferListSerializer, OfferRetrieveSerializer, OfferCreateUpdateSerializer
 from .utilities import create_test_offer, create_test_offer_detail, create_test_user, login_test_user, logout_test_user
 
 
@@ -22,6 +22,15 @@ class OfferTest(APITestCase):
         self.offer_detail_3 = create_test_offer_detail('Detail 1', 6, 48, 300.00, [
                                                        'feat1', 'feat2', 'feat3'], offer_type=OfferDetail.OfferType.PREMIUM, offer=self.offer_1)
         self.client = APIClient()
+
+    def test_list_200(self):
+        url = reverse('offer-list')
+        login_test_user(self, self.c_user_1)
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+    def test_list_400(self):
+        pass
 
     def test_create_201(self):
         url = reverse('offer-list')
