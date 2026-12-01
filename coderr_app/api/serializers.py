@@ -90,7 +90,7 @@ class OfferRetrieveSerializer(serializers.ModelSerializer):
         many=True, read_only=True, source='offerdetails')
     min_price = serializers.DecimalField(
         read_only=True, max_digits=10, decimal_places=2, coerce_to_string=False)
-    min_delivery_time = serializers.IntegerField()
+    min_delivery_time = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = Offer

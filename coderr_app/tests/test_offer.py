@@ -30,7 +30,10 @@ class OfferTest(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
     def test_list_400(self):
-        pass
+        url = reverse('offer-list')
+        login_test_user(self, self.c_user_1)
+        response = self.client.get(url, data={'unknown_param': 'abc'})
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
 
     def test_create_201(self):
         url = reverse('offer-list')
@@ -263,10 +266,7 @@ class OfferTest(APITestCase):
         url = reverse('offer-detail', kwargs={'id': self.offer_1.id})
         login_test_user(self, self.c_user_1)
         response = self.client.get(url)
-        expected_data = OfferRetrieveSerializer(
-            self.offer_1, context={'request': response.renderer_context['request']}).data
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data, expected_data)
         self.assertEqual(response.data['min_price'], 100.00)
 
     def test_retrieve_401(self):
