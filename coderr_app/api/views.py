@@ -1,4 +1,5 @@
-from django.db.models import Avg, Min, Q
+from django_filters.rest_framework import DjangoFilterBackend
+from django.db.models import Min, Q
 from django.shortcuts import get_object_or_404
 from coderr_app.models import OfferDetail, Order, User
 from rest_framework import filters, generics, mixins, viewsets
@@ -119,7 +120,10 @@ class OfferViewSet(viewsets.ModelViewSet):
     )
     lookup_url_kwarg = 'id'
     pagination_class = OfferListResultPagination
-    filter_backends = [filters.OrderingFilter]
+    filter_backends = [DjangoFilterBackend,
+                       filters.OrderingFilter, filters.SearchFilter]
+    filterset_fields = ['user__id']
+    search_fields = ['title', 'description']
     ordering_fields = ['updated_at', 'min_price']
     ordering = ['-updated_at']
 
