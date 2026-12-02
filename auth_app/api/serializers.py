@@ -1,6 +1,6 @@
 from rest_framework import serializers
-from coderr_app.models import User
 from rest_framework.authtoken.models import Token
+from coderr_app.models import User
 
 
 class UserRegistrationSerializer(serializers.ModelSerializer):
