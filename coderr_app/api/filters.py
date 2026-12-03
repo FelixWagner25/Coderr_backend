@@ -5,10 +5,10 @@ from ..models import Offer
 
 
 class StrictDjangoFilterBackend(DjangoFilterBackend):
-    '''Filter backend that rejects any unkown filter parameter in requests.'''
+    """Filter backend that rejects any unkown filter parameter in requests."""
 
     def filter_queryset(self, request, queryset, view):
-        '''Validates filter parameters before applying queryset filters.'''
+        """Validates filter parameters before applying queryset filters."""
         filterset = self.get_filterset(request, queryset, view)
         if filterset is not None:
             allowed_params = set(filterset.filters.keys())
@@ -25,7 +25,7 @@ class StrictDjangoFilterBackend(DjangoFilterBackend):
 
 
 class OfferFilter(filters.FilterSet):
-    '''Custom filter set for offer view set. Filter offers by creator_id, min_price and max_delivery_time.'''
+    """Custom filter set for offer view set. Filter offers by creator_id, min_price and max_delivery_time."""
 
     creator_id = filters.NumberFilter(
         field_name='user__id', lookup_expr='exact')

@@ -4,7 +4,7 @@ from coderr_app.models import BusinessUserProfile, CustomerProfile, Offer, Offer
 
 
 class OrderListSerializer(serializers.ModelSerializer):
-    '''Serializes order data for the order list view.'''
+    """Serializes order data for the order list view."""
 
     class Meta:
         model = Order
@@ -13,7 +13,7 @@ class OrderListSerializer(serializers.ModelSerializer):
 
 
 class OrderCreateSerializer(serializers.ModelSerializer):
-    '''Serializes order data for the order create view.'''
+    """Serializes order data for the order create view."""
 
     offer_detail_id = serializers.IntegerField(write_only=True)
 
@@ -25,13 +25,13 @@ class OrderCreateSerializer(serializers.ModelSerializer):
                             'price', 'features', 'offer_type', 'status', 'created_at', 'updated_at']
 
     def create(self, validated_data):
-        '''Removes offer_detail_id from validated data and creates new order object in database.'''
+        """Removes offer_detail_id from validated data and creates new order object in database."""
         validated_data.pop('offer_detail_id')
         return Order.objects.create(**validated_data)
 
 
 class OrderUpdateSerializer(serializers.ModelSerializer):
-    '''Serializes order data for the order update view.'''
+    """Serializes order data for the order update view."""
 
     class Meta:
         model = Order
@@ -42,7 +42,7 @@ class OrderUpdateSerializer(serializers.ModelSerializer):
 
 
 class ReviewListCreateSerializer(serializers.ModelSerializer):
-    '''Serializes review data for the review list and the review create view.'''
+    """Serializes review data for the review list and the review create view."""
 
     class Meta:
         model = Review
@@ -51,7 +51,7 @@ class ReviewListCreateSerializer(serializers.ModelSerializer):
         read_only_fields = ['reviewer', 'created_at', 'updated_at']
 
     def validate(self, data):
-        '''Validates request data on review creation. Ensures the reviewed user is a business user and checks whether a review has already submitted by the user before.'''
+        """Validates request data on review creation. Ensures the reviewed user is a business user and checks whether a review has already submitted by the user before."""
 
         reviewer = self.context['request'].user
         business_user = data['business_user']
@@ -68,7 +68,7 @@ class ReviewListCreateSerializer(serializers.ModelSerializer):
 
 
 class ReviewUpdateSerializer(serializers.ModelSerializer):
-    '''Serializes review data for the review update view.'''
+    """Serializes review data for the review update view."""
 
     class Meta:
         model = Review
@@ -79,7 +79,7 @@ class ReviewUpdateSerializer(serializers.ModelSerializer):
 
 
 class OfferListUserDetailSerializer(serializers.ModelSerializer):
-    '''Serializes user data for the user information in the offer list view.'''
+    """Serializes user data for the user information in the offer list view."""
 
     class Meta:
         model = User
@@ -87,7 +87,7 @@ class OfferListUserDetailSerializer(serializers.ModelSerializer):
 
 
 class OfferDetailLinkSerializer(serializers.ModelSerializer):
-    '''Serializes offer detail data for the offer detail information in the offer list view.'''
+    """Serializes offer detail data for the offer detail information in the offer list view."""
 
     url = serializers.HyperlinkedIdentityField(
         view_name='offerdetail', lookup_url_kwarg='id')
@@ -98,7 +98,7 @@ class OfferDetailLinkSerializer(serializers.ModelSerializer):
 
 
 class OfferRetrieveSerializer(serializers.ModelSerializer):
-    '''Serializes offer data for the offer retrieve view.'''
+    """Serializes offer data for the offer retrieve view."""
 
     details = OfferDetailLinkSerializer(
         many=True, read_only=True, source='offerdetails')
@@ -113,7 +113,7 @@ class OfferRetrieveSerializer(serializers.ModelSerializer):
 
 
 class OfferListSerializer(OfferRetrieveSerializer):
-    '''Serializes offer data for the offer list view.'''
+    """Serializes offer data for the offer list view."""
 
     user_details = OfferListUserDetailSerializer(read_only=True, source='user')
 
@@ -124,7 +124,7 @@ class OfferListSerializer(OfferRetrieveSerializer):
 
 
 class OfferDetailSerializer(serializers.ModelSerializer):
-    '''Serializes offer detail data for the offer detail view.'''
+    """Serializes offer detail data for the offer detail view."""
 
     class Meta:
         model = OfferDetail
@@ -132,7 +132,7 @@ class OfferDetailSerializer(serializers.ModelSerializer):
                   'delivery_time_in_days', 'price', 'features', 'offer_type']
 
     def validate(self, data):
-        '''Validates offer detail request data. Checks if all required fields are sent and throws specific errors if not.'''
+        """Validates offer detail request data. Checks if all required fields are sent and throws specific errors if not."""
         required_fields = ['title', 'revisions',
                            'delivery_time_in_days', 'price', 'features', 'offer_type']
         errors = {}
@@ -147,7 +147,7 @@ class OfferDetailSerializer(serializers.ModelSerializer):
 
 
 class OfferCreateUpdateSerializer(serializers.ModelSerializer):
-    '''Serializes offer data for the offer create view and the offer update view.'''
+    """Serializes offer data for the offer create view and the offer update view."""
 
     details = OfferDetailSerializer(
         many=True, source='offerdetails', required=False)
@@ -157,7 +157,7 @@ class OfferCreateUpdateSerializer(serializers.ModelSerializer):
         fields = ['id', 'title', 'image', 'description', 'details']
 
     def validate(self, data):
-        '''Validates offer create request data. Checks whether exactly 3 offer types are provided and checks whether all offer types basic, standard and premium are included.'''
+        """Validates offer create request data. Checks whether exactly 3 offer types are provided and checks whether all offer types basic, standard and premium are included."""
         if self.instance is None:
             details = data.get('offerdetails', [])
             if len(details) != 3:
@@ -172,7 +172,7 @@ class OfferCreateUpdateSerializer(serializers.ModelSerializer):
         return data
 
     def update(self, instance, validated_data):
-        '''Updates related offer instance. Instance replaces previous instance with the same offer type. '''
+        """Updates related offer instance. Instance replaces previous instance with the same offer type. """
         details = validated_data.pop('offerdetails', [])
         instance = super().update(instance, validated_data)
 
@@ -183,7 +183,7 @@ class OfferCreateUpdateSerializer(serializers.ModelSerializer):
         return instance
 
     def create(self, validated_data):
-        '''Creates new offer object with offer details.'''
+        """Creates new offer object with offer details."""
         details = validated_data.pop('offerdetails')
         instance = super().create(validated_data)
 
@@ -194,7 +194,7 @@ class OfferCreateUpdateSerializer(serializers.ModelSerializer):
 
 
 class BusinessProfileSerializer(serializers.ModelSerializer):
-    '''Serializes business profile data for the business profile view.'''
+    """Serializes business profile data for the business profile view."""
 
     username = serializers.CharField(source='user.username', read_only=True)
     first_name = serializers.CharField(
@@ -209,7 +209,7 @@ class BusinessProfileSerializer(serializers.ModelSerializer):
 
 
 class CustomerProfileSerializer(serializers.ModelSerializer):
-    '''Serializes customer profile data for the customer view.'''
+    """Serializes customer profile data for the customer view."""
 
     username = serializers.CharField(source='user.username', read_only=True)
     first_name = serializers.CharField(
@@ -225,7 +225,7 @@ class CustomerProfileSerializer(serializers.ModelSerializer):
 
 
 class ProfileDetailSerializer(serializers.ModelSerializer):
-    '''Serializes user data for the profile detail view.'''
+    """Serializes user data for the profile detail view."""
 
     user = serializers.IntegerField(source='id')
     file = serializers.SerializerMethodField()
@@ -242,35 +242,35 @@ class ProfileDetailSerializer(serializers.ModelSerializer):
         read_only_fields = ['user', 'username', 'file', 'type', 'created_at']
 
     def get_location(self, obj):
-        '''Returns a business user's location.'''
+        """Returns a business user's location."""
         if obj.type == User.UserType.BUSINESS:
             return obj.business_profile.location
         else:
             return ''
 
     def get_tel(self, obj):
-        '''Returns a business user's phone number.'''
+        """Returns a business user's phone number."""
         if obj.type == User.UserType.BUSINESS:
             return obj.business_profile.tel
         else:
             ''
 
     def get_description(self, obj):
-        '''Returns a business user's description.'''
+        """Returns a business user's description."""
         if obj.type == User.UserType.BUSINESS:
             return obj.business_profile.description
         else:
             ''
 
     def get_working_hours(self, obj):
-        '''Returns a business user's working hours.'''
+        """Returns a business user's working hours."""
         if obj.type == User.UserType.BUSINESS:
             return obj.business_profile.working_hours
         else:
             ''
 
     def get_file(self, obj):
-        '''Returns a user's profile file.'''
+        """Returns a user's profile file."""
         if obj.type == User.UserType.BUSINESS:
             file_obj = obj.business_profile.file
         elif obj.type == User.UserType.CUSTOMER:
@@ -285,7 +285,7 @@ class ProfileDetailSerializer(serializers.ModelSerializer):
 
 
 class BaseInfoSerializer(serializers.Serializer):
-    '''Aggregates platform statistics for and serializes them for the base info view.'''
+    """Aggregates platform statistics for and serializes them for the base info view."""
 
     review_count = serializers.SerializerMethodField()
     average_rating = serializers.SerializerMethodField()
@@ -293,20 +293,20 @@ class BaseInfoSerializer(serializers.Serializer):
     offer_count = serializers.SerializerMethodField()
 
     def get_review_count(self, obj):
-        '''Returns the count of all reviews.'''
+        """Returns the count of all reviews."""
         return Review.objects.all().count()
 
     def get_average_rating(self, obj):
-        '''Returns the average rating of all reviews.'''
+        """Returns the average rating of all reviews."""
         rating_avg = Review.objects.aggregate(Avg('rating'))['rating__avg']
         if rating_avg is None:
             return 0.0
         return round(rating_avg, 1)
 
     def get_business_profile_count(self, obj):
-        '''Returns the count of all business profiles.'''
+        """Returns the count of all business profiles."""
         return BusinessUserProfile.objects.all().count()
 
     def get_offer_count(self, obj):
-        '''Returns the count of all offers.'''
+        """Returns the count of all offers."""
         return Offer.objects.all().count()
