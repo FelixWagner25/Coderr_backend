@@ -17,13 +17,13 @@ class OrderListCreateView(generics.ListCreateAPIView):
     def get_queryset(self):
         '''Returns all orders related to the request's user.'''
         user = self.request.user
-        return Order.objects.filter(Q(customer=user) | Q(business_user=user)).distinct()
+        return Order.objects.filter(Q(customer_user=user) | Q(business_user=user)).distinct()
 
     def perform_create(self, serializer):
         '''Creates a new order using the referenced offer detail.'''
         offer_detail_id = serializer.validated_data['offer_detail_id']
         offer_detail = get_object_or_404(OfferDetail, id=offer_detail_id)
-        serializer.save(customer=self.request.user, business_user=offer_detail.offer.user, title=offer_detail.title, revisions=offer_detail.revisions,
+        serializer.save(customer_user=self.request.user, business_user=offer_detail.offer.user, title=offer_detail.title, revisions=offer_detail.revisions,
                         delivery_time_in_days=offer_detail.delivery_time_in_days, price=offer_detail.price, features=offer_detail.features, offer_type=offer_detail.offer_type)
 
     def get_serializer_class(self):

@@ -102,8 +102,8 @@ class Order(models.Model):
         COMPLETED = 'completed', 'Completed'
         CANCELED = 'cancelled', 'Canceled'
 
-    customer = models.ForeignKey(
-        User, on_delete=models.SET_NULL, related_name="orders_customer", null=True)
+    customer_user = models.ForeignKey(
+        User, on_delete=models.SET_NULL, related_name="orders_customer_user", null=True)
     business_user = models.ForeignKey(
         User, on_delete=models.SET_NULL, related_name="orders_business_user", null=True)
     title = models.CharField(max_length=255)
