@@ -38,23 +38,3 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
         )
         Token.objects.create(user=user)
         return user
-
-
-class UserLoginSerializer(serializers.Serializer):
-    """Validates and converts login request data to python applicable data."""
-    username = serializers.CharField()
-    password = serializers.CharField(write_only=True)
-
-    def validate(self, data):
-        """Validates user login request data."""
-        error_msg = 'Login data is invalid.'
-
-        if not User.objects.filter(username__iexact=data['username']).exists():
-            raise serializers.ValidationError({error_msg})
-
-        user = User.objects.get(username__iexact=data['username'])
-        if not user.check_password(data['password']):
-            raise serializers.ValidationError({error_msg})
-
-        data['user'] = user
-        return data
