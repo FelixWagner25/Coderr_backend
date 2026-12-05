@@ -1,6 +1,6 @@
 from django.db.models import Avg
 from rest_framework import serializers
-from coderr_app.models import BusinessUserProfile, CustomerProfile, Offer, OfferDetail, Order, Review, User
+from coderr_app.models import BusinessUserProfile, CustomerProfile, FileUpload, Offer, OfferDetail, Order, Review, User
 
 
 class OrderListSerializer(serializers.ModelSerializer):
@@ -229,10 +229,14 @@ class ProfileDetailSerializer(serializers.ModelSerializer):
 
     user = serializers.IntegerField(source='id')
     file = serializers.SerializerMethodField()
-    location = serializers.SerializerMethodField()
-    tel = serializers.SerializerMethodField()
-    description = serializers.SerializerMethodField()
-    working_hours = serializers.SerializerMethodField()
+    location = serializers.CharField(
+        source='business_profile.location', required=False, allow_blank=True, default='')
+    tel = serializers.CharField(source='business_profile.tel',
+                                required=False, allow_blank=True, default='')
+    description = serializers.CharField(
+        source='business_profile.description', required=False, allow_blank=True, default='')
+    working_hours = serializers.CharField(
+        source='business_profile.working_hours', required=False, allow_blank=True, default='')
     created_at = serializers.DateTimeField(source='date_joined')
 
     class Meta:
@@ -241,33 +245,15 @@ class ProfileDetailSerializer(serializers.ModelSerializer):
                   'tel', 'description', 'working_hours', 'type', 'email', 'created_at']
         read_only_fields = ['user', 'username', 'file', 'type', 'created_at']
 
-    def get_location(self, obj):
-        """Returns a business user's location."""
-        if obj.type == User.UserType.BUSINESS:
-            return obj.business_profile.location
-        else:
-            return ''
-
-    def get_tel(self, obj):
-        """Returns a business user's phone number."""
-        if obj.type == User.UserType.BUSINESS:
-            return obj.business_profile.tel
-        else:
-            ''
-
-    def get_description(self, obj):
-        """Returns a business user's description."""
-        if obj.type == User.UserType.BUSINESS:
-            return obj.business_profile.description
-        else:
-            ''
-
-    def get_working_hours(self, obj):
-        """Returns a business user's working hours."""
-        if obj.type == User.UserType.BUSINESS:
-            return obj.business_profile.working_hours
-        else:
-            ''
+    def update(self, instance, validated_data):
+        """Updates user profile of request instance."""
+        business_user_data = validated_data.pop('business_profile', {})
+        if business_user_data and instance.type == User.UserType.BUSINESS:
+            user_profile = instance.business_profile
+            for attr, value in business_user_data.items():
+                setattr(user_profile, attr, value)
+            user_profile.save()
+        return super().update(instance, validated_data)
 
     def get_file(self, obj):
         """Returns a user's profile file."""
