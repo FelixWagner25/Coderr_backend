@@ -1,11 +1,11 @@
 from django.db.models import Min
 from rest_framework import filters, generics, viewsets
 from rest_framework.permissions import AllowAny, IsAuthenticated
-from offers_app.api.filters import OfferFilter, StrictDjangoFilterBackend
-from offers_app.api.paginations import OfferListResultPagination
-from offers_app.api.permissions import IsObjectCreator
-from offers_app.api.serializers import OfferCreateUpdateSerializer, OfferDetailSerializer, OfferListSerializer, OfferRetrieveSerializer
-from offers_app.models import Offer, OfferDetail
+from offer_app.api.filters import OfferFilter, StrictDjangoFilterBackend
+from offer_app.api.paginations import OfferListResultPagination
+from offer_app.api.permissions import IsObjectCreator
+from offer_app.api.serializers import OfferCreateUpdateSerializer, OfferDetailSerializer, OfferListSerializer, OfferRetrieveSerializer
+from offer_app.models import Offer, OfferDetail
 from profile_app.api.permissions import IsUserTypeBusinessUser
 
 

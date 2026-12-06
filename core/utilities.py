@@ -1,6 +1,6 @@
 from rest_framework.authtoken.models import Token
 from profile_app.models import BusinessUserProfile, CustomerProfile, User
-from offers_app.models import Offer, OfferDetail
+from offer_app.models import Offer, OfferDetail
 # from order_app.models import Order
 # from review_app.models import Review
 

@@ -1,7 +1,7 @@
 from django_filters import rest_framework as filters
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.exceptions import ValidationError
-from offers_app.models import Offer
+from offer_app.models import Offer
 
 
 class StrictDjangoFilterBackend(DjangoFilterBackend):

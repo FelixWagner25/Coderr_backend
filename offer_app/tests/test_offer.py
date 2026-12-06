@@ -2,9 +2,9 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
 from core.utilities import create_test_offer, create_test_offer_detail, create_test_user, login_test_user, logout_test_user
-from offers_app.models import OfferDetail
+from offer_app.models import OfferDetail
 from profile_app.models import FileUpload,  User
-from offers_app.api.serializers import OfferCreateUpdateSerializer
+from offer_app.api.serializers import OfferCreateUpdateSerializer
 
 
 class OfferTest(APITestCase):

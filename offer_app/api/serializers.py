@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from offers_app.models import Offer, OfferDetail
+from offer_app.models import Offer, OfferDetail
 from profile_app.models import User
 
 

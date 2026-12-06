@@ -1,5 +1,5 @@
 from django.contrib import admin
-from offers_app.models import Offer, OfferDetail
+from offer_app.models import Offer, OfferDetail
 
 
 class OfferAdmin(admin.ModelAdmin):
