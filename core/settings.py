@@ -45,7 +45,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'auth_app',
-    'coderr_app',
+    'profile_app',
 ]
 
 MIDDLEWARE = [
@@ -135,7 +135,7 @@ MAILERS = {
     },
 }
 
-AUTH_USER_MODEL = "coderr_app.User"
+AUTH_USER_MODEL = "profile_app.User"
 
 
 REST_FRAMEWORK = {

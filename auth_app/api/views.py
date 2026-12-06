@@ -4,7 +4,7 @@ from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from coderr_app.models import BusinessUserProfile, CustomerProfile, User
+from profile_app.models import BusinessUserProfile, CustomerProfile, User
 from .serializers import UserRegistrationSerializer
 
 

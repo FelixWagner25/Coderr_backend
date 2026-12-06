@@ -1,9 +1,9 @@
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
-from ..models import FileUpload, User
-from ..api.serializers import BusinessProfileSerializer, CustomerProfileSerializer, ProfileDetailSerializer
-from .utilities import create_test_business_profile, create_test_customer_profile, create_test_user, login_test_user, logout_test_user
+from profile_app.models import FileUpload, User
+from profile_app.api.serializers import BusinessProfileSerializer, CustomerProfileSerializer, ProfileDetailSerializer
+from core.utilities import create_test_business_profile, create_test_customer_profile, create_test_user, login_test_user, logout_test_user
 
 
 class ProfileTest(APITestCase):
