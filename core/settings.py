@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'auth_app',
+    'base_info_app',
     'offer_app',
     'order_app',
     'profile_app',
