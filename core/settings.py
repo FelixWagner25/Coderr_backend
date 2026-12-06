@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'offer_app',
     'order_app',
     'profile_app',
+    'review_app',
 ]
 
 MIDDLEWARE = [

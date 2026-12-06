@@ -2,7 +2,7 @@ from rest_framework.authtoken.models import Token
 from profile_app.models import BusinessUserProfile, CustomerProfile, User
 from offer_app.models import Offer, OfferDetail
 from order_app.models import Order
-# from review_app.models import Review
+from review_app.models import Review
 
 
 def create_test_user(username, user_type: User.UserType):
@@ -28,9 +28,9 @@ def create_test_customer_profile(user, file=None):
     return CustomerProfile.objects.create(user=user, file=file)
 
 
-# def create_test_review(business_user, reviewer, rating, description):
-#     return Review.objects.create(
-#         business_user=business_user, reviewer=reviewer, rating=rating, description=description)
+def create_test_review(business_user, reviewer, rating, description):
+    return Review.objects.create(
+        business_user=business_user, reviewer=reviewer, rating=rating, description=description)
 
 
 def create_test_offer(user, title, image=None, description=''):

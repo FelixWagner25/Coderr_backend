@@ -1,9 +1,9 @@
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
-from ..models import User
-from ..api.serializers import ReviewListCreateSerializer, ReviewUpdateSerializer
-from .utilities import create_test_review, create_test_user, login_test_user, logout_test_user
+from core.utilities import create_test_review, create_test_user, login_test_user, logout_test_user
+from profile_app.models import User
+from review_app.api.serializers import ReviewListCreateSerializer, ReviewUpdateSerializer
 
 
 class ReviewTest(APITestCase):
