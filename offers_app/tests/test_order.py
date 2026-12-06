@@ -1,9 +1,11 @@
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
-from coderr_app.models import FileUpload, OfferDetail, Order, User
-from ..api.serializers import OrderCreateSerializer, OrderListSerializer, OrderUpdateSerializer
-from .utilities import create_test_offer, create_test_offer_detail, create_test_order, create_test_user, login_test_user, logout_test_user
+from core.utilities import create_test_offer, create_test_offer_detail, create_test_order, create_test_user, login_test_user, logout_test_user
+from orders_app.api.serializers import OrderCreateSerializer, OrderListSerializer, OrderUpdateSerializer
+from orders_app.models import Order
+from offers_app.models import OfferDetail
+from profile_app.models import FileUpload, User
 
 
 class OrderTest(APITestCase):
