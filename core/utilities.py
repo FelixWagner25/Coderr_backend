@@ -1,6 +1,6 @@
 from rest_framework.authtoken.models import Token
 from profile_app.models import BusinessUserProfile, CustomerProfile, User
-# from offer_app.models import Offer, OfferDetail
+from offers_app.models import Offer, OfferDetail
 # from order_app.models import Order
 # from review_app.models import Review
 
@@ -33,13 +33,13 @@ def create_test_customer_profile(user, file=None):
 #         business_user=business_user, reviewer=reviewer, rating=rating, description=description)
 
 
-# def create_test_offer(user, title, image=None, description=''):
-#     return Offer.objects.create(
-#         user=user, title=title, image=image, description=description)
+def create_test_offer(user, title, image=None, description=''):
+    return Offer.objects.create(
+        user=user, title=title, image=image, description=description)
 
 
-# def create_test_offer_detail(title, revisions, delivery_time_in_days, price, features, offer_type: OfferDetail.OfferType, offer):
-#     return OfferDetail.objects.create(title=title, revisions=revisions, delivery_time_in_days=delivery_time_in_days, price=price, features=features, offer_type=offer_type, offer=offer)
+def create_test_offer_detail(title, revisions, delivery_time_in_days, price, features, offer_type: OfferDetail.OfferType, offer):
+    return OfferDetail.objects.create(title=title, revisions=revisions, delivery_time_in_days=delivery_time_in_days, price=price, features=features, offer_type=offer_type, offer=offer)
 
 
 # def create_test_order(customer_user, business_user, title, revisions, delivery_time_in_days, price, features, offer_type: OfferDetail.OfferType, status=Order.OrderStatus.IN_PROGRESS):

@@ -4,7 +4,7 @@ from rest_framework import filters, generics, mixins, viewsets
 from rest_framework.views import APIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from .filters import OfferFilter, StrictDjangoFilterBackend
+from ...offers_app.api.filters import OfferFilter, StrictDjangoFilterBackend
 from ..models import BusinessUserProfile, CustomerProfile, Offer, OfferDetail, Order, Review, User
 from .pagination import OfferListResultPagination
 from .permissions import IsObjectCreator, IsOrderBusinessUser, IsProfileOwner, IsReviewer, IsUserTypeCustomer, IsUserTypeBusinessUser
