@@ -2,8 +2,8 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
 from core.utilities import create_test_offer, create_test_offer_detail, create_test_order, create_test_user, login_test_user, logout_test_user
-from orders_app.api.serializers import OrderCreateSerializer, OrderListSerializer, OrderUpdateSerializer
-from orders_app.models import Order
+from order_app.api.serializers import OrderCreateSerializer, OrderListSerializer, OrderUpdateSerializer
+from order_app.models import Order
 from offer_app.models import OfferDetail
 from profile_app.models import FileUpload, User
 

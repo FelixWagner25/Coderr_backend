@@ -1,7 +1,7 @@
 from rest_framework.authtoken.models import Token
 from profile_app.models import BusinessUserProfile, CustomerProfile, User
 from offer_app.models import Offer, OfferDetail
-# from order_app.models import Order
+from order_app.models import Order
 # from review_app.models import Review
 
 
@@ -42,5 +42,5 @@ def create_test_offer_detail(title, revisions, delivery_time_in_days, price, fea
     return OfferDetail.objects.create(title=title, revisions=revisions, delivery_time_in_days=delivery_time_in_days, price=price, features=features, offer_type=offer_type, offer=offer)
 
 
-# def create_test_order(customer_user, business_user, title, revisions, delivery_time_in_days, price, features, offer_type: OfferDetail.OfferType, status=Order.OrderStatus.IN_PROGRESS):
-#     return Order.objects.create(customer_user=customer_user, business_user=business_user, title=title, revisions=revisions, delivery_time_in_days=delivery_time_in_days, price=price, features=features, offer_type=offer_type, status=status)
+def create_test_order(customer_user, business_user, title, revisions, delivery_time_in_days, price, features, offer_type: OfferDetail.OfferType, status=Order.OrderStatus.IN_PROGRESS):
+    return Order.objects.create(customer_user=customer_user, business_user=business_user, title=title, revisions=revisions, delivery_time_in_days=delivery_time_in_days, price=price, features=features, offer_type=offer_type, status=status)
